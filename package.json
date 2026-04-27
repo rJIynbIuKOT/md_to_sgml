@@ -1,0 +1,140 @@
+{
+  "name": "md-to-sgml-preview",
+  "displayName": "Markdown to SGML",
+  "description": "Preview Markdown files as PostgreSQL DocBook SGML with live updates",
+  "version": "0.1.0",
+  "publisher": "rJIynbIuKOT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rJIynbIuKOT/md_to_sgml.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Formatters",
+    "Preview"
+  ],
+  "keywords": [
+    "markdown",
+    "sgml",
+    "postgresql",
+    "docbook",
+    "preview"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "md-to-sgml.openPreview",
+        "title": "Open SGML Preview",
+        "category": "Markdown",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "md-to-sgml.openPreviewToSide",
+        "title": "Open SGML Preview to the Side",
+        "category": "Markdown",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "md-to-sgml.copySgml",
+        "title": "Copy SGML to Clipboard",
+        "category": "Markdown"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "md-to-sgml.openPreviewToSide",
+        "key": "ctrl+k v",
+        "mac": "cmd+k v",
+        "when": "editorLangId == markdown"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "when": "editorLangId == markdown",
+          "command": "md-to-sgml.openPreviewToSide",
+          "group": "navigation"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "when": "resourceLangId == markdown",
+          "command": "md-to-sgml.openPreviewToSide",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "md-to-sgml.openPreview",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "md-to-sgml.openPreviewToSide",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "md-to-sgml.copySgml",
+          "when": "editorLangId == markdown"
+        }
+      ]
+    },
+    "configuration": {
+      "type": "object",
+      "title": "Markdown to SGML",
+      "properties": {
+        "mdToSgml.indentSize": {
+          "type": "number",
+          "default": 1,
+          "description": "Number of spaces for indentation in SGML output"
+        },
+        "mdToSgml.idPrefix": {
+          "type": "string",
+          "default": "",
+          "description": "Prefix for section IDs (e.g., 'ldap2pg' generates 'ldap2pg-section-name')"
+        },
+        "mdToSgml.headingOffset": {
+          "type": "number",
+          "default": 0,
+          "description": "Offset for heading levels (e.g., 1 makes ## into sect3, -2 makes #### into sect2)"
+        },
+        "mdToSgml.autoRefresh": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically refresh preview on document changes"
+        },
+        "mdToSgml.syncScroll": {
+          "type": "boolean",
+          "default": true,
+          "description": "Synchronize scrolling between editor and preview"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package --out md-to-sgml.vsix"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.0.0",
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.40.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "markdown-it": "^14.0.0",
+    "markdown-it-deflist": "^3.0.0"
+  }
+}

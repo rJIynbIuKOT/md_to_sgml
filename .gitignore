@@ -1,0 +1,11 @@
+node_modules/
+out/
+dist/
+.vscode-test/
+*.log
+.DS_Store
+Thumbs.db
+
+# Из всех .vsix трекаем только актуальный собранный пакет расширения.
+*.vsix
+!md-to-sgml.vsix
