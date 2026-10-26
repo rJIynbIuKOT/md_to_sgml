@@ -32,13 +32,13 @@
         "command": "md-to-sgml.openPreview",
         "title": "Open SGML Preview",
         "category": "Markdown",
-        "icon": "$(open-preview)"
+        "icon": "$(file-code)"
       },
       {
         "command": "md-to-sgml.openPreviewToSide",
         "title": "Open SGML Preview to the Side",
         "category": "Markdown",
-        "icon": "$(open-preview)"
+        "icon": "$(file-code)"
       },
       {
         "command": "md-to-sgml.copySgml",
@@ -49,8 +49,8 @@
     "keybindings": [
       {
         "command": "md-to-sgml.openPreviewToSide",
-        "key": "ctrl+k v",
-        "mac": "cmd+k v",
+        "key": "ctrl+k g",
+        "mac": "cmd+k g",
         "when": "editorLangId == markdown"
       }
     ],

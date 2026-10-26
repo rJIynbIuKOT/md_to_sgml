@@ -3,7 +3,7 @@
 Расширение для VSCode, которое в реальном времени превращает Markdown в SGML
 (DocBook) — формат, в котором написана документация **PostgreSQL**.
 
-Открываешь `.md`, нажимаешь `Ctrl+K V` — справа появляется готовый SGML.
+Открываешь `.md`, нажимаешь `Ctrl+K G` — справа появляется готовый SGML.
 
 ## Возможности
 
@@ -30,7 +30,7 @@
 
 ### Открыть preview
 
-- `Ctrl+K V` (Windows/Linux) или `Cmd+K V` (macOS) — preview справа.
+- `Ctrl+K G` (Windows/Linux) или `Cmd+K G` (macOS) — preview справа.
 - Или иконка preview в правом верхнем углу редактора Markdown-файла.
 - Или Command Palette (`Ctrl+Shift+P`):
   - `Markdown: Open SGML Preview` — preview в текущей колонке;
@@ -180,7 +180,7 @@ def hello():
 | Команда | Горячая клавиша |
 |---------|-----------------|
 | `md-to-sgml.openPreview` | — |
-| `md-to-sgml.openPreviewToSide` | `Ctrl+K V` / `Cmd+K V` |
+| `md-to-sgml.openPreviewToSide` | `Ctrl+K G` / `Cmd+K G` |
 | `md-to-sgml.copySgml` | — |
 
 ## Известные ограничения

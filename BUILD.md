@@ -112,7 +112,7 @@ code --uninstall-extension rJIynbIuKOT.md-to-sgml-preview
 1. Открыть папку проекта в VSCode.
 2. Нажать `F5` (или `Run > Start Debugging`).
 3. Откроется новое окно **Extension Development Host** с подгруженным расширением.
-4. В этом окне открыть любой `.md` файл и нажать `Ctrl+K V` — справа должен появиться SGML preview.
+4. В этом окне открыть любой `.md` файл и нажать `Ctrl+K G` — справа должен появиться SGML preview.
 
 Параметры запуска лежат в `.vscode/launch.json`, перед запуском автоматически вызывается задача `npm: watch` из `.vscode/tasks.json`.
 
@@ -146,7 +146,7 @@ npm run package
 2. `npm run lint` — без ошибок.
 3. `npm run compile` — без ошибок.
 4. `npm run package` — собрался свежий `.vsix`.
-5. Установить `.vsix` в чистый VSCode и проверить базовый сценарий (`Ctrl+K V` на `example.md`).
+5. Установить `.vsix` в чистый VSCode и проверить базовый сценарий (`Ctrl+K G` на `example.md`).
 6. Закоммитить обновлённый `md-to-sgml.vsix`:
 
     ```bash
